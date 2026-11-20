@@ -13,14 +13,14 @@ export default function Wordmark({ tone = 'dark', size = 'sm', showName = true, 
   return (
     <span className={`flex flex-col leading-none ${className}`}>
       <span
-        className={`${s.word} ${word} leading-none transition-colors`}
+        className={`${s.word} ${word} leading-none transition-colors duration-500 ease-apple`}
         style={{ fontWeight: 600, letterSpacing: '-0.05em' }}
       >
         massolab<span className="text-ocra">.</span>
       </span>
       {showName && (
         <span
-          className={`${s.name} ${name} uppercase transition-colors ${s.hideNameBelow420 ? 'hidden min-[420px]:block' : 'block'}`}
+          className={`${s.name} ${name} uppercase transition-colors duration-500 ease-apple ${s.hideNameBelow420 ? 'hidden min-[420px]:block' : 'block'}`}
           style={{ fontWeight: 500, letterSpacing: '0.24em' }}
         >
           Simone Ciacchi

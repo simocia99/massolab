@@ -24,7 +24,7 @@ export function NeedStep({ value, onChange }) {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: i * 0.05 }}
               onClick={() => onChange(n.id)}
-              className={`w-full flex items-center gap-3 p-4 rounded-xl border-2 text-left font-medium transition-all ${
+              className={`w-full flex items-center gap-3 p-4 rounded-xl border-2 text-left font-medium transition-[box-shadow,background-color,border-color,color] ${
                 selected ? 'border-red-500 bg-red-50 text-red-700' : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50'
               }`}
             >

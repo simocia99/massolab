@@ -1,21 +1,26 @@
 import { lazy } from 'react';
 
-// Page name -> component. URLs are "/<PageName>" exactly like the Base44 site.
-export const PAGES = {
-  Home: lazy(() => import('./pages/Home.jsx')),
-  Blog: lazy(() => import('./pages/Blog.jsx')),
-  BlogPost: lazy(() => import('./pages/BlogPost.jsx')),
-  BookingEntry: lazy(() => import('./pages/BookingEntry.jsx')),
-  ClientArea: lazy(() => import('./pages/ClientArea.jsx')),
-  ClientLogin: lazy(() => import('./pages/ClientLogin.jsx')),
-  GuestBooking: lazy(() => import('./pages/GuestBooking.jsx')),
-  LeaveReview: lazy(() => import('./pages/LeaveReview.jsx')),
-  TherapistDashboard: lazy(() => import('./pages/TherapistDashboard.jsx')),
-  TherapistLogin: lazy(() => import('./pages/TherapistLogin.jsx')),
-  AppointmentAction: lazy(() => import('./pages/AppointmentAction.jsx')),
-  IntakeForm: lazy(() => import('./pages/IntakeForm.jsx')),
-  Percorsi: lazy(() => import('./pages/Percorsi.jsx')),
-  Trattamento: lazy(() => import('./pages/Trattamento.jsx')),
-  PostSessionFeedback: lazy(() => import('./pages/PostSessionFeedback.jsx')),
+// Page name -> chunk loader. URLs are "/<PageName>" exactly like the Base44 site.
+const LOADERS = {
+  Home: () => import('./pages/Home.jsx'),
+  Blog: () => import('./pages/Blog.jsx'),
+  BlogPost: () => import('./pages/BlogPost.jsx'),
+  BookingEntry: () => import('./pages/BookingEntry.jsx'),
+  ClientArea: () => import('./pages/ClientArea.jsx'),
+  ClientLogin: () => import('./pages/ClientLogin.jsx'),
+  GuestBooking: () => import('./pages/GuestBooking.jsx'),
+  LeaveReview: () => import('./pages/LeaveReview.jsx'),
+  TherapistDashboard: () => import('./pages/TherapistDashboard.jsx'),
+  TherapistLogin: () => import('./pages/TherapistLogin.jsx'),
+  AppointmentAction: () => import('./pages/AppointmentAction.jsx'),
+  IntakeForm: () => import('./pages/IntakeForm.jsx'),
+  Percorsi: () => import('./pages/Percorsi.jsx'),
+  Trattamento: () => import('./pages/Trattamento.jsx'),
+  PostSessionFeedback: () => import('./pages/PostSessionFeedback.jsx'),
 };
+
+export const PAGES = Object.fromEntries(Object.entries(LOADERS).map(([name, load]) => [name, lazy(load)]));
 export const MAIN_PAGE = 'Home';
+
+/** Downloads page chunks ahead of time, so opening them later never shows the loading spinner. */
+export const preloadPages = (names) => names.forEach((name) => LOADERS[name]?.().catch(() => {}));

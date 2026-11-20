@@ -60,7 +60,7 @@ export default function WhyMassolab() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.1, ease: EASE }}
-                className="group bg-sand rounded-[24px] p-8 md:p-10 hover:shadow-[0_10px_40px_-12px_rgba(25,26,23,0.18)] transition-all duration-500 relative overflow-hidden"
+                className="group bg-sand rounded-[24px] p-8 md:p-10 hover:shadow-[0_10px_40px_-12px_rgba(25,26,23,0.18)] transition-[box-shadow,background-color,border-color,color] duration-500 relative overflow-hidden"
               >
                 <div
                   className="absolute top-0 right-0 w-80 h-80 rounded-full opacity-70 pointer-events-none"

@@ -58,7 +58,7 @@ export default function PercorsoCard({ pkg, index, pricingRecord: price }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ ease: [0.28, 0.11, 0.32, 1], duration: 0.5, delay: index * 0.1 }}
-      className="relative bg-white rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group"
+      className="relative bg-white rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition-[box-shadow,background-color,border-color,color] duration-300 flex flex-col overflow-hidden group"
     >
       {pkg.badge && (
         <div className="absolute top-5 right-5 z-10">

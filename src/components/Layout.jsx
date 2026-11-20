@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { Calendar, ChevronRight, Menu, User, X } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import Wordmark from '@/components/brand/Wordmark';
+import PageSpinner from '@/components/PageSpinner';
 import { createPageUrl } from '@/lib/utils';
 
 const LOGO_ALT = 'massolab. Simone Ciacchi — vai alla home';
@@ -106,10 +107,10 @@ export default function Layout({ children, currentPageName }) {
   // it widens into a full-width light-glass bar pinned to the top as soon as you scroll.
   const navPos = scrolled ? 'top-0 left-0 right-0' : 'top-3 left-3 right-3 sm:top-5 sm:left-8 sm:right-8';
   const barCls = scrolled
-    ? `max-w-full mx-auto rounded-none border-b ${GLASS_LIGHT}`
+    ? `max-w-full mx-auto rounded-none border border-x-transparent border-t-transparent ${GLASS_LIGHT}`
     : `max-w-6xl mx-auto rounded-[28px] border ${transparent ? GLASS_DARK : GLASS_LIGHT}`;
   const linkColor = transparent ? 'text-white hover:text-white/80' : 'text-gray-700 hover:text-ink';
-  const navLink = `inline-flex items-center min-h-[44px] text-sm font-medium transition-colors ${linkColor}`;
+  const navLink = `inline-flex items-center min-h-[44px] text-sm font-medium transition-colors duration-500 ease-apple ${linkColor}`;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -131,7 +132,7 @@ export default function Layout({ children, currentPageName }) {
               </Link>
               <Link
                 to={createPageUrl('GuestBooking')}
-                className={`inline-flex items-center gap-1.5 rounded-full px-5 min-h-[44px] text-sm font-medium transition-all duration-300 hover:scale-[1.02] whitespace-nowrap ${transparent ? 'bg-white text-ink hover:bg-white/90' : 'bg-ink text-white hover:bg-gray-800'}`}
+                className={`inline-flex items-center gap-1.5 rounded-full px-5 min-h-[44px] text-sm font-medium transition-[background-color,color,transform] duration-500 ease-apple hover:scale-[1.02] whitespace-nowrap ${transparent ? 'bg-white text-ink hover:bg-white/90' : 'bg-ink text-white hover:bg-gray-800'}`}
               >
                 <Calendar className="w-3.5 h-3.5" />
                 Prenota ora
@@ -142,7 +143,7 @@ export default function Layout({ children, currentPageName }) {
               <motion.div whileTap={{ scale: 0.94 }} transition={TAP_SPRING}>
                 <Link
                   to={createPageUrl('GuestBooking')}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-4 min-h-[44px] text-sm font-medium transition-colors touch-manipulation ${transparent ? 'bg-white text-ink' : 'bg-ink text-white'}`}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-4 min-h-[44px] text-sm font-medium transition-colors duration-500 ease-apple touch-manipulation ${transparent ? 'bg-white text-ink' : 'bg-ink text-white'}`}
                 >
                   <Calendar className="w-3.5 h-3.5" />
                   <span className="max-[359px]:sr-only">Prenota</span>
@@ -153,7 +154,7 @@ export default function Layout({ children, currentPageName }) {
                 onClick={() => setMenuOpen((o) => !o)}
                 whileTap={{ scale: 0.9 }}
                 transition={TAP_SPRING}
-                className={`p-3 rounded-full transition-colors touch-manipulation ${
+                className={`p-3 rounded-full transition-colors duration-500 ease-apple touch-manipulation ${
                   transparent ? 'text-white hover:bg-white/10' : 'text-gray-700 hover:bg-gray-100'
                 }`}
                 aria-label={menuOpen ? 'Chiudi menu' : 'Menu'}
@@ -233,15 +234,19 @@ export default function Layout({ children, currentPageName }) {
         </nav>
 
         <main className={`flex-1 min-h-screen ${isHome ? '' : 'pt-24'}`}>
-          {/* Page change: only the content fades in, the navbar stays still. */}
-          <motion.div
-            key={location.pathname}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: EASE }}
-          >
-            {children}
-          </motion.div>
+          {/* Page change: only the content fades in, the navbar stays still.
+              The loading boundary sits OUTSIDE the keyed fade: a stable boundary lets
+              React keep the current page on screen while the next one loads (no spinner flash). */}
+          <Suspense fallback={<PageSpinner />}>
+            <motion.div
+              key={location.pathname}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: EASE }}
+            >
+              {children}
+            </motion.div>
+          </Suspense>
         </main>
 
         <footer className={`bg-ink text-gray-300 py-10 px-4 sm:px-6 md:pb-10 ${isHome ? 'pb-24' : 'pb-10'}`}>

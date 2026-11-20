@@ -24,7 +24,7 @@ function SmallCard({ item, index, onOpen }) {
       role="button"
       tabIndex={0}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onOpen())}
-      className="group bg-white rounded-[28px] p-6 hover:shadow-xl transition-all duration-400 cursor-pointer touch-manipulation active:bg-black/[0.02]"
+      className="group bg-white rounded-[28px] p-6 hover:shadow-xl transition-[box-shadow,background-color,border-color,color] duration-400 cursor-pointer touch-manipulation active:bg-black/[0.02]"
     >
       <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-4" style={{ background: `${item.accent}15` }}>
         <Icon className="w-5 h-5" style={{ color: item.accent }} />
@@ -111,7 +111,7 @@ export default function TreatmentsSection() {
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), open(t.title))}
-                  className="group bg-white rounded-[32px] p-8 md:p-10 hover:shadow-2xl transition-all duration-500 cursor-pointer relative overflow-hidden touch-manipulation active:bg-black/[0.02]"
+                  className="group bg-white rounded-[32px] p-8 md:p-10 hover:shadow-2xl transition-[box-shadow,background-color,border-color,color] duration-500 cursor-pointer relative overflow-hidden touch-manipulation active:bg-black/[0.02]"
                   style={{ minHeight: 280 }}
                 >
                   <div

@@ -54,7 +54,7 @@ export default function FaqSection() {
               <motion.div
                 key={item.q}
                 {...reveal(20, 0.4, i * 0.06, null)}
-                className="bg-[#F3F0EA] rounded-[24px] overflow-hidden hover:bg-white hover:shadow-md transition-all duration-300"
+                className="bg-[#F3F0EA] rounded-[24px] overflow-hidden hover:bg-white hover:shadow-md transition-[box-shadow,background-color,border-color,color] duration-300"
               >
                 <button
                   type="button"

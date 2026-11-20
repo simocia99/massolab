@@ -75,7 +75,7 @@ export default function ReviewsSection() {
               <motion.div
                 key={r.id}
                 {...reveal(30, 0.5, i * 0.08, null)}
-                className="bg-white rounded-[24px] p-7 hover:shadow-[0_10px_40px_-12px_rgba(25,26,23,0.18)] transition-all duration-300"
+                className="bg-white rounded-[24px] p-7 hover:shadow-[0_10px_40px_-12px_rgba(25,26,23,0.18)] transition-[box-shadow,background-color,border-color,color] duration-300"
               >
                 <Stars rating={r.rating} />
                 {r.text && <p className="text-gray-600 text-sm leading-relaxed mt-3 mb-4">"{r.text}"</p>}

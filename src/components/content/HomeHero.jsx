@@ -12,8 +12,9 @@ const WORD = 'Benessere';
 const HERO_IMG = `${import.meta.env.BASE_URL}images/hero.jpg`;
 
 const fade = (delay, reduce) => ({
-  initial: reduce ? { opacity: 0 } : { opacity: 0, y: 24, filter: 'blur(8px)' },
-  animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
+  // No blur here: an animated filter around the frosted pill makes Safari flicker.
+  initial: reduce ? { opacity: 0 } : { opacity: 0, y: 24 },
+  animate: { opacity: 1, y: 0 },
   transition: { duration: reduce ? 0.2 : 1, delay: reduce ? 0 : delay, ease: EASE },
 });
 
