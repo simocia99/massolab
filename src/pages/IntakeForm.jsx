@@ -19,6 +19,8 @@ import {
   STEPS,
   TextField,
 } from '@/components/content/IntakeFormParts';
+import ZoneCorpo from '@/components/anatomy/ZoneCorpo';
+import { areaDaZone } from '@/lib/anatomy/suggerimenti';
 
 const EMPTY = {
   first_name: '',
@@ -27,6 +29,8 @@ const EMPTY = {
   phone: '',
   birth_date: '',
   visit_reason: '',
+  body_text: '',
+  body_map: [],
   body_area: '',
   problem_duration: '',
   pain_intensity: 5,
@@ -236,6 +240,18 @@ export default function IntakeForm() {
                     className={textareaClass}
                   />
                 </div>
+                <ZoneCorpo
+                  testo={form.body_text}
+                  onTesto={(v) => set('body_text', v)}
+                  altriTesti={`${form.visit_reason}. ${form.contraindications}`}
+                  value={form.body_map}
+                  onChange={(v) => {
+                    set('body_map', v);
+                    const area = !form.body_area && areaDaZone(v); // preseleziona l'area se non è già scelta
+                    if (area) set('body_area', area);
+                  }}
+                  intensitaBase={form.pain_intensity}
+                />
                 <ChipGroup label="Area del corpo interessata *" options={BODY_AREAS} value={form.body_area} onChange={(v) => set('body_area', v)} />
                 <ChipGroup label="Da quanto tempo è presente? *" options={DURATIONS} value={form.problem_duration} onChange={(v) => set('problem_duration', v)} />
                 <div>

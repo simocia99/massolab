@@ -1,9 +1,10 @@
-// The 19 data collections of the app, and their Supabase table names.
+// The 20 data collections of the app, and their Supabase table names.
 export const ENTITY_NAMES = [
   'Appointment',
   'AutomationLog',
   'AutomationSettings',
   'BlogPost',
+  'BodyFinding',
   'ClientAccount',
   'Exercise',
   'ExerciseProgram',

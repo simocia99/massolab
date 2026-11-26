@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { db } from '@/api/client';
 import { absolutePageUrl, escapeHtml } from '@/lib/utils';
 import { waPhone } from './shared';
+import BodyMap, { AttenzioneBox, useBodyFindings, vociDaConfermare } from './BodyMap';
 
 export const JOURNEY_STATUSES = [
   { value: 'nuovo', label: 'Nuovo', color: 'bg-blue-100 text-blue-700' },
@@ -32,6 +33,8 @@ export default function ClientDetail({ client, onUpdate }) {
   const [packages, setPackages] = useState([]);
   const [historyOpen, setHistoryOpen] = useState(true);
   const [requestingReview, setRequestingReview] = useState(false);
+  const { voci: vociCorpo, importate: corpoImportate, caricato: corpoCaricato, ricarica: ricaricaCorpo } = useBodyFindings(client.email);
+  const corpoInAttesa = corpoCaricato ? vociDaConfermare(intakeForms, corpoImportate) : [];
 
   useEffect(() => {
     let cancelled = false;
@@ -142,6 +145,8 @@ export default function ClientDetail({ client, onUpdate }) {
         </div>
       </div>
 
+      <AttenzioneBox voci={vociCorpo} inAttesa={corpoInAttesa} />
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
         <a href={`mailto:${client.email}`} className="flex items-center gap-2 p-3 bg-gray-50 hover:bg-gray-100 rounded-xl transition-colors">
           <Mail className="w-4 h-4 text-gray-500" />
@@ -239,6 +244,8 @@ export default function ClientDetail({ client, onUpdate }) {
           ))}
         </div>
       )}
+
+      <BodyMap client={client} voci={vociCorpo} caricato={corpoCaricato} ricarica={ricaricaCorpo} inAttesa={corpoInAttesa} />
 
       <div>
         <button
