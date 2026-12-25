@@ -1,0 +1,63 @@
+# Mette online il sito MassoLab. Qui non ci sono i file del sito: arrivano da una bozza
+# che vede solo il proprietario e vengono cancellati appena la pubblicazione è finita.
+name: Pubblica il sito
+
+on:
+  workflow_dispatch:
+    inputs:
+      bozza:
+        description: Numero della bozza con il sito pronto
+        required: true
+        type: string
+
+permissions:
+  contents: write # legge e cancella la bozza
+  actions: write # cancella il pacchetto usato per pubblicare
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.pagine.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BOZZA: ${{ inputs.bozza }}
+    steps:
+      - name: Prende il sito pronto
+        run: |
+          [[ "$BOZZA" =~ ^[0-9]+$ ]]
+          file="$(gh api "repos/$GITHUB_REPOSITORY/releases/$BOZZA" --jq '.assets[] | select(.name == "sito.tar.gz") | .id')"
+          cd "$RUNNER_TEMP"
+          gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$file" > sito.tar.gz
+          mkdir sito
+          tar -xzf sito.tar.gz -C sito
+          test -s sito/index.html
+          chmod -R a+rX sito
+          tar --dereference --hard-dereference -cf artifact.tar -C sito .
+
+      - name: Prepara il pacchetto temporaneo
+        uses: actions/upload-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
+
+      - name: Mette online
+        id: pagine
+        uses: actions/deploy-pages@v4
+
+      - name: Cancella pacchetto e bozza
+        if: always()
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts[].id' |
+            while read -r id; do gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"; done
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$BOZZA"
